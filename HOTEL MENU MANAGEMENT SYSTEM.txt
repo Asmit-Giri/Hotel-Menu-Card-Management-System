@@ -1,0 +1,62 @@
+MENU = [
+    {"name": "CHICKEN TIKKA", "PRICE": 400},
+    {"name": "CHICKEN BURA", "PRICE": 450},
+    {"name": "CHICKEN BIRYANI", "PRICE": 500},
+    {"name": "CHICKEN MASALA", "PRICE": 400},
+    {"name": "CHICKEN 65", "PRICE": 350},
+]
+
+
+total_bill = 0
+discount_percent = 0
+
+while True:
+    print("\n--- MENU CARD ---")
+    print("1. Show ITEMS")
+    print("2. TAKE ORDER")
+    print("3. CALCULATE BILL")
+    print("4. APPLY DISCOUNT")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+
+        for item in MENU:
+            print(f"{item['name']} - Rs. {item['PRICE']}")
+
+    elif choice == 2:
+
+        food_name = input("Enter food name to order: ").upper()
+
+
+        found = False
+        for item in MENU:
+            if item["name"] == food_name:
+                total_bill = total_bill + item["PRICE"]
+                print(f"{food_name} added to your order!")
+                found = True
+                break
+
+        if found == False:
+            print("Item not found on the menu!")
+
+    elif choice == 3:
+
+        print(f"Subtotal: Rs. {total_bill}")
+        discount_amount = total_bill * (discount_percent / 100)
+        final_bill = total_bill - discount_amount
+        print(f"Discount applied: Rs. {discount_amount}")
+        print(f"Total Amount to Pay: Rs. {final_bill}")
+
+    elif choice == 4:
+
+        discount_percent = float(input("Enter discount percentage (e.g. 10 for 10%): "))
+        print(f"{discount_percent}% discount set successfully!")
+
+    elif choice == 5:
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid choice! Please choose 1 to 5.")
